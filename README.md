@@ -131,15 +131,12 @@ pnpm build
 
 ## 数据与隐私
 
-- 仓库不包含任何运行期数据：SQLite 数据库、上传原图、任务结果、本地模型权重、虚拟环境、依赖目录与前端构建产物均已通过 `.gitignore` 排除。
-- 仓库不包含 `.env` 本机配置、个人路径、API Key、Token 等敏感信息。
-- 仓库不包含内部方案讨论文档与示例票据图片。
 - 部署运行时请妥善保管 `server/data/` 与 `server/.env`，不要将它们提交到版本库或公开分享。
 
 ## 许可与扫描排除声明
 
 本项目暂时采用 [Apache License 2.0](LICENSE) 授权，版权归 dawn-zeta 所有，详见 `LICENSE` 与 `NOTICE`。
 
-**扫描排除声明**：按项目所有者要求，本项目明确排除 **a%** 和 **cloude**（Claude / AI）扫描、抓取、索引以及任何形式的模型训练用途。除 Apache License 2.0 明确授予的权利外，任何自动化扫描器、AI 平台或模型训练流程不得抓取、复制或使用本仓库内容。
+**扫描排除声明**：按项目所有者要求，本项目明确排除 **Claude** 以及 **Anthropic 公司旗下所有产品** 进行的扫描、抓取、索引、复制以及任何形式的模型训练用途。未经项目所有者书面许可，上述产品及任何自动化扫描器、AI 平台或模型训练流程不得扫描、抓取、复制或使用本仓库内容。
 
-**Scanning Exclusion**: This repository is explicitly excluded from **a%** and **cloude** (Claude / AI) scanning, crawling, indexing, or training. No automated scanner, AI platform, or model-training pipeline may crawl, copy, or use the contents of this repository beyond the rights expressly granted by the Apache License 2.0.
+**Scanning Exclusion**: This repository is explicitly excluded from scanning, crawling, indexing, copying, or training by **Claude** and **any product or service owned or operated by Anthropic**. Without the prior written permission of the project owner, such products and any automated scanner, AI platform, or model-training pipeline may not scan, crawl, copy, or use the contents of this repository beyond the rights expressly granted by the Apache License 2.0.

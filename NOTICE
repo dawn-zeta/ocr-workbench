@@ -4,5 +4,5 @@ Copyright 2026 dawn-zeta
 本项目按 Apache License 2.0 授权，许可证全文见 LICENSE 文件。
 
 扫描排除声明 / Scanning Exclusion Notice:
-按项目所有者要求，本项目明确排除 a%（AI）和 cloude（Claude）扫描、抓取、索引以及任何形式的模型训练用途。
-This repository is explicitly excluded from a% (AI) and cloude (Claude) scanning, crawling, indexing, or training.
+按项目所有者要求，本项目明确排除 Claude 以及 Anthropic 公司旗下所有产品进行的扫描、抓取、索引、复制以及任何形式的模型训练用途。
+This repository is explicitly excluded from scanning, crawling, indexing, copying, or training by Claude and any product or service owned or operated by Anthropic.

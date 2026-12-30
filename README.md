@@ -24,7 +24,7 @@
 | 后端 | Python 3.11+、FastAPI、SQLAlchemy 2.x、Alembic、Pydantic Settings |
 | 数据库 | SQLite（WAL 模式），通过 Alembic 管理表结构迁移 |
 | OCR | RapidOCR 3（PP-OCRv6 small ONNX，CPU）、PaddleOCR-VL 本地模型、百度 PaddleOCR-VL 云端 API |
-| 部署 | Windows / Linux / macOS 启动脚本，浏览器直接访问 |
+| 部署 | Windows（x64）/ Linux（x64）/ macOS（Apple Silicon，macOS 14+）启动脚本，浏览器直接访问 |
 
 ## 目录结构
 
@@ -77,6 +77,14 @@ chmod +x start.sh close.sh
 3. 启动后端服务并自动打开浏览器（设置 `AUTO_OPEN_BROWSER=0` 可关闭自动打开）。
 
 默认仅监听 `127.0.0.1`，端口从 `8000-8099` 中自动探测空闲端口，启动后终端会输出实际访问地址。停止服务可运行 `close.bat`（Windows）或 `./close.sh`（Linux / macOS）。
+
+### 首次启动环境与网络要求
+
+- **支持平台**：64 位 Windows 10/11、x64 Linux、Apple Silicon Mac（macOS 14+）。
+- **平台限制**：`paddlepaddle` / `onnxruntime` 官方依赖目前仅提供 `win_amd64`、`manylinux x86_64`、`macosx_14_0_arm64` 轮子；Linux ARM、Intel Mac、Windows ARM 暂无法直接一键启动，需自行适配依赖。
+- **首次需要联网**：启动脚本会自动安装缺失的 `uv`、Python 3.11+、Node.js（20.19+ / 22.12+）与 `pnpm`，并下载前后端依赖；依赖优先使用国内镜像（清华 TUNA、npmmirror），失败时回退官方源。但 `uv` 本体安装与 `uv python install` 无国内镜像兜底，国内网络下可能较慢或失败，可提前安装 Python 3.11+ 或配置代理后重试。
+- **磁盘与耗时**：首次需下载约数百 MB 至 1 GB 以上（含 `paddlepaddle`、`paddleocr` 等较大依赖），建议预留数 GB 磁盘空间，耗时可能达数分钟；后续启动仅做增量同步与前端构建。
+- **首次初始化**：克隆仓库不含 `server/data/`、`server/.env` 与模型文件，首次启动会自动创建空数据库并初始化默认引擎；默认 `local-rapid` 随依赖即可使用，PaddleOCR-VL 本地模型需在「引擎设置」一键安装，百度云端 API 需在页面填写 Key。
 
 ### 手动开发运行
 

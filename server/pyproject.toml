@@ -1,0 +1,25 @@
+[project]
+name = "ocr-server"
+version = "0.1.0"
+description = "OCR 票据识别核算工作台后端服务"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlalchemy>=2.0.0",
+    "alembic>=1.13.0",
+    "pydantic-settings>=2.4.0",
+    "rapidocr==3.10.1",
+    "onnxruntime==1.32.0",
+    "requests>=2.31.0",
+    "python-multipart>=0.0.9",
+    "paddleocr[doc-parser]==3.8.0",
+    "paddlepaddle==3.3.1",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

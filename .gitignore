@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+Thumbs.db
+server/data/
+server/models/
+server/.env
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 内部文档与示例图片不纳入版本库
+/*.doc
+/*.docx
+/OCR识别系统-MVP方案.md
+/微信图片_*.jpg
